@@ -1,0 +1,122 @@
+[
+  {
+    "id": "zYLM7Y9cAGgC",
+    "figure": "worldarena-2-overview",
+    "title": "WorldArena 2.0: Extending Embodied World Model Benchmarking on Modality, Functionality and Platform",
+    "authors": "<strong>Zhuohang Li</strong>&#42;, Yiding Ma&#42;, Yu Shang&#42;, Lei Jin&#42;, Shengyuan Wang&#42;, Jianjie Fang, Zhaolu Wang, Xvyuan Liu, Yinzhou Tang, Xin Jin, Ziyou Wang, Weikang Su, Xin Zhang, Haisheng Su, Weizhen He, Wei Wu, Haoyi Duan, Gordon Wetzstein, Xihui Liu, Dhruv Shah, Zhaoxiang Zhang, Zhibo Chen, Jun Zhu, Yonghong Tian, Tat-Seng Chua, Xin Wang, Wenwu Zhu, Chen Gao<sup>†</sup>, Yong Li<sup>†</sup>",
+    "venue": "ICLR · 2027",
+    "topics": [
+      "World Models",
+      "Benchmarks"
+    ],
+    "summary": "Can a model predict what a robot feels at contact? We test vision and touch together, train policies inside world models, and evaluate manipulation on physical robots.",
+    "links": {
+      "Paper": "https://arxiv.org/abs/2605.17912v2",
+      "Project": "https://world-arena.ai/",
+      "Code": "https://github.com/tsinghua-fib-lab/WorldArena-2.0",
+      "Dataset": "https://huggingface.co/datasets/WorldArena/WorldArena2.0",
+      "Leaderboard": "https://huggingface.co/spaces/WorldArena/WorldArena2.0",
+      "IROS Challenge": "http://iros2026challenge.world-arena.ai/",
+      "成都日报": "https://mp.weixin.qq.com/s?__biz=Mzk0MTMwOTQ5NA==&mid=2247780813&idx=1&sn=bcd555ded1cebe38ad9dd534181dfd43&chksm=c3df49143c8dea9db15efb467cbe432d4185bc66282dd86311df05ced6a352f58f9099f350ff#rd"
+    },
+    "featured": true
+  },
+  {
+    "id": "Tyk-4Ss8FVUC",
+    "figure": "worldarena-framework",
+    "title": "WorldArena: A Unified Benchmark for Evaluating Perception and Functional Utility of Embodied World Models",
+    "authors": "Yu Shang&#42;, <strong>Zhuohang Li</strong>&#42;, Yiding Ma&#42;, Weikang Su&#42;, Xin Jin&#42;, Ziyou Wang&#42;, Lei Jin, Xin Zhang, Yinzhou Tang, Haisheng Su, Chen Gao, Wei Wu, Xihui Liu, Dhruv Shah, Zhaoxiang Zhang, Zhibo Chen, Jun Zhu, Yonghong Tian, Tat-Seng Chua, Xin Wang, Wenwu Zhu, Yong Li<sup>†</sup>",
+    "venue": "AI Open · 2026 · Vol. 7, pp. 208–226",
+    "topics": [
+      "World Models",
+      "Benchmarks"
+    ],
+    "summary": "We compare 14 models on video quality and three uses in robotics. A model that generates convincing video does not always produce useful training data, rank policies accurately or plan successful actions.",
+    "links": {
+      "Paper": "https://doi.org/10.1016/j.aiopen.2026.07.002",
+      "Project": "https://world-arena.ai/v1/",
+      "Code": "https://github.com/tsinghua-fib-lab/WorldArena",
+      "CVPR Challenge": "http://cvpr2026challenge.world-arena.ai/",
+      "机器之心": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651036768&idx=1&sn=96e015d3370bb78d4a8119fb604fc719&chksm=852766dfac9c7ecf6d653e0725e5dda8b74e6f35dcdfdaf1258c9ec9ff70850b8f660c6bd27e#rd"
+    },
+    "featured": true
+  },
+  {
+    "id": "UeHWp8X0CEIC",
+    "figure": "uniwam-overview",
+    "title": "UniW(A)M: A Unified Mixture-of-Experts Framework for World and World-Action Models",
+    "authors": "Jingbo Xu&#42;, Jianjie Fang&#42;, <strong>Zhuohang Li</strong>, Zihao Song, Zhaolu Wang, Xvyuan Liu, Xin Zhang, Haisheng Su, Yinzhou Tang, Chen Gao<sup>†</sup>, Wei Wu<sup>†</sup>, Yong Li<sup>†</sup>",
+    "venue": "ICLR · 2027",
+    "topics": [
+      "World Models",
+      "Robot Learning"
+    ],
+    "summary": "A mixture of experts shares what the model learns about physical dynamics across video prediction and robot action generation.",
+    "links": {
+      "Paper": "https://arxiv.org/abs/2610.18697",
+      "PDF": "https://arxiv.org/pdf/2610.18697"
+    }
+  },
+  {
+    "id": "W7OEmFMy1HYC",
+    "figure": "phycoder-overview",
+    "title": "Phycoder: Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use",
+    "authors": "Xvyuan Liu&#42;, Honglin Zhang&#42;, Zhiheng Zheng<sup>‡</sup>, Zhaolu Wang<sup>‡</sup>, <strong>Zhuohang Li</strong>, Jingbo Xu, Yuwei Du, Jianjie Fang, Xin Zhang, Rongze Tang, Wentao Jiang, Zinuo Zhang, Changxi Wen, Xinchang Zhang, Zekai Chen, Lihong Wang, Liangwei Qin, Yiping Ma, Shuohang Zhang, Haisheng Su, Fengli Xu, Chen Gao<sup>†</sup>, Wei Wu, Yong Li<sup>†</sup>",
+    "venue": "Preprint · 2026",
+    "topics": [
+      "Robot Learning"
+    ],
+    "summary": "Phycoder uses reinforcement learning to turn camera observations into executable robot commands. Each turn starts from the current scene and feedback from the last action.",
+    "links": {
+      "Paper": "https://arxiv.org/abs/2612.15470",
+      "Project": "https://manifoldai-research.github.io/phycoder/",
+      "Code": "https://github.com/manifoldai-research/phycoder"
+    }
+  },
+  {
+    "id": "WF5omc3nYNoC",
+    "figure": "cotacwam-overview",
+    "title": "CoTacWAM: Joint Modeling of Vision and Touch for Robotic Manipulation",
+    "authors": "Lei Jin&#42;, Yiding Ma&#42;, <strong>Zhuohang Li</strong>, Jiachen Liu, Zibo Zhu, Kairui Liu, Chen Gao<sup>†</sup>, Wei Wu, Yong Li<sup>†</sup>",
+    "venue": "Preprint · 2026",
+    "topics": [
+      "World Models",
+      "Robot Learning"
+    ],
+    "summary": "Wrist cameras show where an object is, while touch reveals contact. CoTacWAM uses both signals to predict actions and correct failed manipulation attempts.",
+    "links": {
+      "Paper": "https://arxiv.org/abs/2611.34117",
+      "PDF": "https://arxiv.org/pdf/2611.34117"
+    }
+  },
+  {
+    "id": "2osOgNQ5qMEC",
+    "figure": "caer-overview",
+    "title": "CAER: Causal Action Effect Reweighting for World Model Training",
+    "authors": "Jianjie Fang&#42;, Xvyuan Liu&#42;, Ziyou Wang, Rongze Tang, Zhaolu Wang, <strong>Zhuohang Li</strong>, Xin Zhang, Haisheng Su, Chen Gao<sup>†</sup>, Wei Wu, Xinlei Chen<sup>†</sup>, Yong Li<sup>†</sup>",
+    "venue": "Preprint · 2026",
+    "topics": [
+      "World Models"
+    ],
+    "summary": "CAER gives more weight to image regions that change because of the robot’s action, so background pixels have less influence on training.",
+    "links": {
+      "Paper": "https://arxiv.org/abs/2608.30897",
+      "Project": "https://manifoldai-research.github.io/CAER/",
+      "Code": "https://github.com/manifoldai-research/CAER.code"
+    }
+  },
+  {
+    "id": "d1gkVwhDpl0C",
+    "figure": "robust-localization-factor-graph",
+    "title": "Robust Localization Based on Regularization With Adaptive Scaling: Model, Algorithm and Application",
+    "authors": "Weixiang Chen, Tengfei Wang<sup>†</sup>, <strong>Zhuohang Li</strong>, Mingquan Lu",
+    "venue": "IEEE Internet of Things Journal · 2026",
+    "topics": [
+      "Localization"
+    ],
+    "summary": "Adaptive regularization reduces the impact of outlier measurements on position estimates under multipath and non-line-of-sight propagation.",
+    "links": {
+      "Paper": "https://ieeexplore.ieee.org/document/11435433"
+    }
+  }
+]

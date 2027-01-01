@@ -1,23 +1,69 @@
-from scholarly import scholarly
-import jsonpickle
-import json
-from datetime import datetime
-import os
+"""Read only the public profile. Refuse login pages, incomplete HTML and mismatched IDs."""
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.request import urlopen, Request
+import hashlib, json, re, sys
 
-author: dict = scholarly.search_author_id(os.environ['GOOGLE_SCHOLAR_ID'])
-scholarly.fill(author, sections=['basics', 'indices', 'counts', 'publications'])
-name = author['name']
-author['updated'] = str(datetime.now())
-author['publications'] = {v['author_pub_id']:v for v in author['publications']}
-print(json.dumps(author, indent=2))
-os.makedirs('results', exist_ok=True)
-with open(f'results/gs_data.json', 'w') as outfile:
-    json.dump(author, outfile, ensure_ascii=False)
+PROFILE = 'Kw0YJL8AAAAJ'
+URL = f'https://scholar.google.com/citations?user={PROFILE}&hl=en'
+IDS = {'Tyk-4Ss8FVUC', 'zYLM7Y9cAGgC', 'UeHWp8X0CEIC', '2osOgNQ5qMEC',
+       'W7OEmFMy1HYC', 'd1gkVwhDpl0C', 'WF5omc3nYNoC'}
 
-shieldio_data = {
-  "schemaVersion": 1,
-  "label": "citations",
-  "message": f"{author['citedby']}",
-}
-with open(f'results/gs_data_shieldsio.json', 'w') as outfile:
-    json.dump(shieldio_data, outfile, ensure_ascii=False)
+
+def parse(page):
+    totals = re.findall(r'class="gsc_rsb_std">([0-9,]+)</td>', page)
+    if len(totals) < 6 or not re.search('id="gsc_prf_in"[^>]*>Zhuohang Li<', page):
+        raise ValueError('Scholar profile unavailable or not recognized')
+    papers = {}
+    for row in re.findall(r'<tr class="gsc_a_tr".*?</tr>', page, flags=re.S):
+        pid = re.search(r'citation_for_view=' + PROFILE + r'(?::|%3A)([\w-]+)', row)
+        count = re.search(r'class="gsc_a_ac[^"]*">([\d,]*)</a>', row)
+        if pid and count:
+            papers[pid[1]] = int(count[1].replace(',', '') or '0')
+    total, h = [int(totals[i].replace(',', '')) for i in (0, 2)]
+    if not IDS.issubset(papers) or not 0 < h <= total or max(papers.values()) > total:
+        raise ValueError('Incomplete Scholar response. Keeping last published snapshot.')
+    return dict(profile=PROFILE, citedby=total, hindex=h, papers=papers,
+                updated=datetime.now(timezone.utc).date().isoformat())
+
+
+def stamp(source, target, data):
+    """Replace the dedicated Scholar text stream without rasterizing the CV."""
+    from pypdf import PdfWriter
+    from pypdf.generic import NameObject as N, DictionaryObject, DecodedStreamObject
+    doc = PdfWriter(clone_from=source)
+    label = f"{data['citedby']} citations | h-index {data['hindex']} | {data['updated']}"
+    for page in doc.pages:
+        ref, = [a.get_object() for a in page['/Annots']
+                if PROFILE in a.get_object().get('/A', {}).get('/URI', '')]
+        x = float(ref['/Rect'][2]) + 4
+        y = float(ref['/Rect'][1]) + 3.4
+        fonts = page['/Resources']['/Font']
+        fonts[N('/FStats')] = DictionaryObject({N('/Type'):N('/Font'), N('/Subtype'):N('/Type1'),
+                                                 N('/BaseFont'):N('/Helvetica')})
+        content = page.get_contents().get_data().split(b'% ScholarStats')[0]
+        overlay = f'\n% ScholarStats\nq 0 .38 .40 rg BT /FStats 7.8 Tf 1 0 0 1 {x:.2f} {y:.2f} Tm ({label}) Tj ET Q\n'
+        stream = DecodedStreamObject()
+        stream.set_data(content.rstrip() + overlay.encode('ascii'))
+        page.replace_contents(stream.flate_encode())
+    doc.write(target)
+
+
+if __name__ == '__main__':
+    if len(sys.argv) == 2:
+        page = Path(sys.argv[1]).read_text(encoding='utf-8',errors='replace')
+    else:
+        with urlopen(Request(URL, headers={'Accept-Language':'en'}), timeout=30) as response:
+            page = response.read().decode('utf-8', 'replace')
+    data = parse(page)
+    out = Path('results')
+    out.mkdir(exist_ok=True)
+    revision = hashlib.sha256()
+    for lang in ('EN','ZH'):
+        filename = f'Zhuohang-Li-{lang}.pdf'
+        source = Path('assets/cv') / filename
+        revision.update(source.read_bytes())
+        stamp(source, out / filename, data)
+    data['cv'] = revision.hexdigest()[:16]
+    (out / 'gs_data.json').write_text(json.dumps(data, indent=2,sort_keys=True)+'\n')
+    print(data)

@@ -1,19 +1,28 @@
 <script>
-    $(document).ready(function () {
-        {% if site.google_scholar_stats_use_cdn %}
-        var gsDataBaseUrl = 'https://cdn.jsdelivr.net/gh/{{ site.repository }}@'
-        {% else %}
-        var gsDataBaseUrl = 'https://raw.githubusercontent.com/{{ site.repository }}/'
-        {% endif %}
-        $.getJSON(gsDataBaseUrl + "google-scholar-stats/gs_data.json", function (data) {
-            var totalCitation = data['citedby']
-            document.getElementById('total_cit').innerHTML = totalCitation;
-            var citationEles = document.getElementsByClassName('show_paper_citations')
-            Array.prototype.forEach.call(citationEles, element => {
-                var paperId = element.getAttribute('data')
-                var numCitations = data['publications'][paperId]['num_citations']
-                element.innerHTML = '| Citations: ' + numCitations;
-            });
-        });
-    })
+(async () => {
+  const date = document.getElementById('scholar-date');
+  if (!date) return;
+  const base = 'https://raw.githubusercontent.com/{{ site.repository }}/google-scholar-stats/';
+  try {
+    const response = await fetch(base + 'gs_data.json', {cache:'no-cache'});
+    if (!response.ok) return;
+    const stats = await response.json();
+    if (stats.profile !== '{{ site.data.scholar.profile }}' ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(stats.updated) || stats.updated < date.textContent ||
+        !Number.isInteger(stats.citedby) || !Number.isInteger(stats.hindex) || !stats.papers) return;
+    document.getElementById('total-citations').textContent = stats.citedby;
+    document.getElementById('h-index').textContent = stats.hindex;
+    date.textContent = stats.updated;
+    document.querySelectorAll('[data-paper]').forEach(el => {
+      const n = stats.papers[el.dataset.paper];
+      if (Number.isInteger(n)) el.textContent = n;
+    });
+    // Use the bundled PDFs until a successful refresh of this CV revision.
+    if (stats.cv === '{{ site.data.scholar.cv }}') {
+      document.querySelectorAll('[data-cv]').forEach(link => {
+        link.href = base + 'Zhuohang-Li-' + link.dataset.cv + '.pdf?date=' + stats.updated;
+      });
+    }
+  } catch (_) { /* Jekyll already rendered the last verified snapshot. */ }
+})();
 </script>

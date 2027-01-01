@@ -1,0 +1,30 @@
+<script src="/assets/js/publications.js" defer></script>
+<div class="publication-showcase">
+  <p class="publication-note"><span>Highlighted</span> papers are co-first-author work. Matching symbols (* or ‡) indicate equal contributions. † Corresponding author.</p>
+  <div class="publication-filters" role="group" aria-label="Filter publications" hidden>
+    {% assign topics = "All|World Models|Robot Learning|Benchmarks|Localization" | split: "|" %}
+    {% for topic in topics %}
+    <button type="button" data-topic="{{ topic }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ topic }} <span></span></button>
+    {% endfor %}
+  </div>
+  <p class="publication-sr-only" role="status" aria-live="polite"></p>
+  <div class="publication-cards">
+    {% for paper in site.data.papers %}
+    <article id="paper-{{ paper.id }}" class="publication-card{% if paper.featured %} publication-featured{% endif %}" data-topics="{{ paper.topics | join: ',' }}">
+      <a class="publication-figure" href="/images/papers/{{ paper.figure }}.png">
+        <img src="/images/papers/{{ paper.figure }}.png" alt="View full figure for {{ paper.title | escape }}" loading="lazy" decoding="async">
+      </a>
+      <div class="publication-text">
+        <h3 class="publication-title"><a href="{{ paper.links.Paper }}">{{ paper.title }}</a></h3>
+        <p class="publication-authors">{{ paper.authors }}</p>
+        <p class="publication-links">{% for link in paper.links %}<a href="{{ link[1] | escape }}">{{ link[0] }}</a>{% endfor %}</p>
+        <p class="publication-venue">{{ paper.venue }} <a class="paper-citations" href="{{ site.author.googlescholar }}&amp;view_op=view_citation&amp;citation_for_view={{ site.data.scholar.profile }}:{{ paper.id }}">Cited by <span data-paper="{{ paper.id }}">{{ site.data.scholar.papers[paper.id] }}</span></a></p>
+        <details class="publication-description" open>
+          <summary aria-label="Show or hide abstract for {{ paper.title | escape }}"></summary>
+          <p>{{ paper.summary }}</p>
+        </details>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</div>
