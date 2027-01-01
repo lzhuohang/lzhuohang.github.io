@@ -9,17 +9,19 @@
       "World Models",
       "Benchmarks"
     ],
-    "summary": "Can a model predict what a robot feels at contact? We test vision and touch together, train policies inside world models, and evaluate manipulation on physical robots.",
+    "summary": "WorldArena 2.0 evaluates whether world models can predict visual and tactile feedback, serve as environments for reinforcement learning, and guide manipulation on real robots.",
     "links": {
-      "Paper": "https://arxiv.org/abs/2605.17912v2",
-      "Project": "https://world-arena.ai/",
+      "Project Page": "https://world-arena.ai/",
       "Code": "https://github.com/tsinghua-fib-lab/WorldArena-2.0",
-      "Dataset": "https://huggingface.co/datasets/WorldArena/WorldArena2.0",
-      "Leaderboard": "https://huggingface.co/spaces/WorldArena/WorldArena2.0",
-      "IROS Challenge": "http://iros2026challenge.world-arena.ai/",
-      "成都日报": "https://mp.weixin.qq.com/s?__biz=Mzk0MTMwOTQ5NA==&mid=2247780813&idx=1&sn=bcd555ded1cebe38ad9dd534181dfd43&chksm=c3df49143c8dea9db15efb467cbe432d4185bc66282dd86311df05ced6a352f58f9099f350ff#rd"
+      "Paper": "https://openreview.net/forum?id=R8wMAyZPwj",
+      "机器之心": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651044647&idx=2&sn=7e6700558169082bfb7df4013eb52e83&chksm=85ee844bac2e77c46ba214401030c30067aea61ede34d49e45def5318d7e8ff3dfa6b353ecc5",
+      "AI科技评论": "https://mp.weixin.qq.com/s?__biz=MzA5ODEzMjIyMA==&mid=2247746848&idx=1&sn=5c37c30f885b1a7837f07b2c1c7560f0&chksm=91b169abf953d0decda6de00482b962990dc9652f8758e7ad1cddaeaca3f76720d6fc40593bd"
     },
-    "featured": true
+    "featured": true,
+    "coverage": {
+      "机器之心": "世界模型迎来「真考场」：WorldArena 2.0 Challenge正式启动",
+      "AI科技评论": "JEPA、空间智能路线正面交锋：WorldArena 2.0 挑战赛开考「能不能被机器人真正用起来」"
+    }
   },
   {
     "id": "Tyk-4Ss8FVUC",
@@ -31,15 +33,19 @@
       "World Models",
       "Benchmarks"
     ],
-    "summary": "We compare 14 models on video quality and three uses in robotics. A model that generates convincing video does not always produce useful training data, rank policies accurately or plan successful actions.",
+    "summary": "Across 14 world models, higher video quality did not consistently translate into better training data, more accurate policy evaluation or more effective action planning.",
     "links": {
-      "Paper": "https://doi.org/10.1016/j.aiopen.2026.07.002",
-      "Project": "https://world-arena.ai/v1/",
+      "Project Page": "https://world-arena.ai/v1/",
       "Code": "https://github.com/tsinghua-fib-lab/WorldArena",
-      "CVPR Challenge": "http://cvpr2026challenge.world-arena.ai/",
-      "机器之心": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651036768&idx=1&sn=96e015d3370bb78d4a8119fb604fc719&chksm=852766dfac9c7ecf6d653e0725e5dda8b74e6f35dcdfdaf1258c9ec9ff70850b8f660c6bd27e#rd"
+      "Paper": "https://doi.org/10.1016/j.aiopen.2026.07.002",
+      "机器之心": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651016856&idx=2&sn=9613e49139f0374059f1e04c79d9614a&chksm=85168964d42e8caea9a9c703ec8a3e363f4fdd72a0a1a4c72c1ced895c5d45b7dcfb884cf6d1",
+      "AI科技评论": "https://mp.weixin.qq.com/s?__biz=MzA5ODEzMjIyMA==&mid=2247734088&idx=1&sn=94170f3aa045760265ecb0ca46ea3306&chksm=91aaebd7c1b555f67e3f30760ef23875bd083ed28791cda738f48d321022a8401c90fa24053d"
     },
-    "featured": true
+    "featured": true,
+    "coverage": {
+      "机器之心": "视觉强≠能干活！清北普林斯顿等开源WorldArena，世界模型评测被颠覆",
+      "AI科技评论": "对话清华商宇丨从生成视频到支撑行动，世界模型需要新的评测标准"
+    }
   },
   {
     "id": "UeHWp8X0CEIC",
@@ -51,10 +57,9 @@
       "World Models",
       "Robot Learning"
     ],
-    "summary": "A mixture of experts shares what the model learns about physical dynamics across video prediction and robot action generation.",
+    "summary": "UniW(A)M shares a model of physical dynamics across video prediction and robot control. Specialized experts handle the different ways each task represents actions.",
     "links": {
-      "Paper": "https://arxiv.org/abs/2610.18697",
-      "PDF": "https://arxiv.org/pdf/2610.18697"
+      "Paper": "https://openreview.net/forum?id=2LIXTEtIJN"
     }
   },
   {
@@ -66,11 +71,11 @@
     "topics": [
       "Robot Learning"
     ],
-    "summary": "Phycoder uses reinforcement learning to turn camera observations into executable robot commands. Each turn starts from the current scene and feedback from the last action.",
+    "summary": "Phycoder learns to generate executable robot commands from camera images. After each action, it uses feedback from the robot to plan the next step.",
     "links": {
-      "Paper": "https://arxiv.org/abs/2612.15470",
-      "Project": "https://manifoldai-research.github.io/phycoder/",
-      "Code": "https://github.com/manifoldai-research/phycoder"
+      "Project Page": "https://manifoldai-research.github.io/phycoder/",
+      "Code": "https://github.com/manifoldai-research/phycoder",
+      "Paper": "https://arxiv.org/abs/2612.15470"
     }
   },
   {
@@ -83,10 +88,9 @@
       "World Models",
       "Robot Learning"
     ],
-    "summary": "Wrist cameras show where an object is, while touch reveals contact. CoTacWAM uses both signals to predict actions and correct failed manipulation attempts.",
+    "summary": "CoTacWAM combines wrist camera images with tactile signals to predict actions and adjust the robot’s movements after a failed attempt.",
     "links": {
-      "Paper": "https://arxiv.org/abs/2611.34117",
-      "PDF": "https://arxiv.org/pdf/2611.34117"
+      "Paper": "https://arxiv.org/abs/2611.34117"
     }
   },
   {
@@ -98,11 +102,11 @@
     "topics": [
       "World Models"
     ],
-    "summary": "CAER gives more weight to image regions that change because of the robot’s action, so background pixels have less influence on training.",
+    "summary": "CAER identifies image regions affected by a robot’s actions and gives them more weight when training a world model.",
     "links": {
-      "Paper": "https://arxiv.org/abs/2608.30897",
-      "Project": "https://manifoldai-research.github.io/CAER/",
-      "Code": "https://github.com/manifoldai-research/CAER.code"
+      "Project Page": "https://manifoldai-research.github.io/CAER/",
+      "Code": "https://github.com/manifoldai-research/CAER.code",
+      "Paper": "https://arxiv.org/abs/2608.30897"
     }
   },
   {
@@ -114,7 +118,7 @@
     "topics": [
       "Localization"
     ],
-    "summary": "Adaptive regularization reduces the impact of outlier measurements on position estimates under multipath and non-line-of-sight propagation.",
+    "summary": "Adaptive scaling reduces the influence of outliers caused by multipath and non-line-of-sight signals on position estimates.",
     "links": {
       "Paper": "https://ieeexplore.ieee.org/document/11435433"
     }

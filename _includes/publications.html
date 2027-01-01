@@ -1,6 +1,6 @@
 <script src="/assets/js/publications.js" defer></script>
 <div class="publication-showcase">
-  <p class="publication-note"><span>Highlighted</span> papers are co-first-author work. Matching symbols (* or ‡) indicate equal contributions. † Corresponding author.</p>
+  <p class="publication-note"><span>Highlighted papers</span> list me as a co-first author. Matching symbols (* or ‡) indicate equal contributions. † Corresponding author.</p>
   <div class="publication-filters" role="group" aria-label="Filter publications" hidden>
     {% assign topics = "All|World Models|Robot Learning|Benchmarks|Localization" | split: "|" %}
     {% for topic in topics %}
@@ -17,8 +17,8 @@
       <div class="publication-text">
         <h3 class="publication-title"><a href="{{ paper.links.Paper }}">{{ paper.title }}</a></h3>
         <p class="publication-authors">{{ paper.authors }}</p>
-        <p class="publication-links">{% for link in paper.links %}<a href="{{ link[1] | escape }}">{{ link[0] }}</a>{% endfor %}</p>
-        <p class="publication-venue">{{ paper.venue }} <a class="paper-citations" href="{{ site.author.googlescholar }}&amp;view_op=view_citation&amp;citation_for_view={{ site.data.scholar.profile }}:{{ paper.id }}">Cited by <span data-paper="{{ paper.id }}">{{ site.data.scholar.papers[paper.id] }}</span></a></p>
+        <p class="publication-links">{% for link in paper.links %}{% assign label = link[0] %}<a href="{{ link[1] | escape }}"{% if paper.coverage[label] %} title="{{ paper.coverage[label] | escape }}" lang="zh"{% endif %}>{{ link[0] }}</a>{% endfor %}</p>
+        <p class="publication-venue">{{ paper.venue }} <span class="paper-citations">Cited by <span data-paper="{{ paper.id }}">{{ site.data.scholar.papers[paper.id] }}</span></span></p>
         <details class="publication-description" open>
           <summary aria-label="Show or hide abstract for {{ paper.title | escape }}"></summary>
           <p>{{ paper.summary }}</p>

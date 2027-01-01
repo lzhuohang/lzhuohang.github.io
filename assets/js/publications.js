@@ -16,9 +16,4 @@
     button.addEventListener('click', () => show(topic));
   });
   filters.hidden = false;
-  document.querySelectorAll('a[href^="#paper-"]').forEach(link => {
-    link.addEventListener('click', () => {
-      if (document.getElementById(link.hash.slice(1))?.hidden) show('All');
-    });
-  });
 })();

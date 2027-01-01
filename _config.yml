@@ -6,10 +6,10 @@
 # `jekyll serve`. If you change this file, please restart the server process.
 
 # Site Settings
-title                    : "Zhuohang Li"
-description              : "Ph.D. student at FIB Lab · Embodied world models and robot learning"
+title                    : "Li Zhuohang"
+description              : "a first-year Ph.D. student of Tsinghua University"
 repository               : "lzhuohang/lzhuohang.github.io"
-
+_scholar_stats_use_cdn : true
 
 # google analytics
 google_analytics_id      :  # get google_analytics_id from https://analytics.google.com/analytics/
@@ -21,8 +21,8 @@ baidu_site_verification  :  # get baidu_site_verification from https://ziyuan.ba
 
 # Site Author
 author:
-  name             : "Zhuohang Li"
-  avatar           : "images/zl.svg"
+  name             : "Li Zhuohang"
+  avatar           : "images/android-chrome-512x512.png"
   bio              : "Tsinghua University, Department of Electronic Engineering"
   location         : "Beijing, China"
   employer         :
@@ -66,7 +66,7 @@ include:
   - files
 exclude:
   - docs
-  - google_scholar_crawler
+  - _scholar_crawler
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache

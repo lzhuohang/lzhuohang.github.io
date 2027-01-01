@@ -52,4 +52,4 @@
   .publication-showcase .publication-filters{gap:5px}
   .publication-filters button{padding:6px 9px}
 }
-.page__content h1[id]{scroll-margin-top:68px}
+#-publications{scroll-margin-top:68px}
