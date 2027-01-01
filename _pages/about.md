@@ -57,6 +57,6 @@ I study how **world models** can help robots predict what will happen next and d
 
 # 💻 Internships
 
-- **2026.05 – 2026.11** · [AMAP](https://www.amap.com/), Beijing
+- **2026.05 – 2026.11** · **[Amap](https://www.autonavi.com/)**, Beijing
 - **2025.10 – present** · [Manifold AI](https://manifoldai.cn/), Beijing
 - **2025.07 – 2025.08** · [KiSilicon](https://www.kisilicon.com/), Beijing
