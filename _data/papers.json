@@ -59,6 +59,8 @@
     ],
     "summary": "UniW(A)M shares a model of physical dynamics across video prediction and robot control. Specialized experts handle the different ways each task represents actions.",
     "links": {
+      "Project Page": "https://tsinghua-fib-lab.github.io/UniW-A-M/",
+      "Code": "https://github.com/tsinghua-fib-lab/UniW-A-M",
       "Paper": "https://openreview.net/forum?id=2LIXTEtIJN"
     }
   },
@@ -75,7 +77,11 @@
     "links": {
       "Project Page": "https://manifoldai-research.github.io/phycoder/",
       "Code": "https://github.com/manifoldai-research/phycoder",
-      "Paper": "https://arxiv.org/abs/2612.15470"
+      "Paper": "https://arxiv.org/abs/2612.15470",
+      "机器之心": "https://mp.weixin.qq.com/s/3bKzS_ttaAdfS0T8aJR-ig"
+    },
+    "coverage": {
+      "机器之心": "机器之心报道 · Phycoder 与 WorldScape 3.0"
     }
   },
   {

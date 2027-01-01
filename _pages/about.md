@@ -39,8 +39,8 @@ I'm very fortunate to be advised by [Prof.Yong Li](https://scholar.google.com/ci
 
 <link rel="stylesheet" href="{{ '/assets/css/publications.css' | relative_url }}">
 <div class="research-links">
-  <a data-cv="EN" href="/assets/cv/Zhuohang-Li-EN.pdf">English CV</a>
-  <a data-cv="ZH" href="/assets/cv/Zhuohang-Li-ZH.pdf" lang="zh">中文简历</a>
+  <a target="_blank" rel="noopener" data-cv="EN" href="/assets/Zhuohang-Li-EN.pdf">English CV</a>
+  <a target="_blank" rel="noopener" data-cv="ZH" href="/assets/Zhuohang-Li-ZH.pdf" lang="zh">中文简历</a>
   <a href="{{ site.author.googlescholar }}">Google Scholar · <strong id="total-citations">{{ site.data.scholar.citedby }}</strong> citations · h-index <strong id="h-index">{{ site.data.scholar.hindex }}</strong></a>
   <small>As of <time id="scholar-date">{{ site.data.scholar.updated }}</time></small>
 </div>
@@ -68,7 +68,7 @@ I'm very fortunate to be advised by [Prof.Yong Li](https://scholar.google.com/ci
 
 
 # 💻 Internships
-- **2026.5 - 2026.11**,  [Amap](https://www.amap.com/)
+- **2026.5 - 2026.11**,  [amap](https://www.amap.com/), Beijing
 - **2025.10 - now**,  [manifold-ai](https://manifoldai.cn/), Beijing,China.
 - **2025.7 - 2025.8**,  [kisilicon](https://www.kisilicon.com/), Beijing,China.
 

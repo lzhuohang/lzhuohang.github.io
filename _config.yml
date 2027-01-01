@@ -66,7 +66,7 @@ include:
   - files
 exclude:
   - docs
-  - _scholar_crawler
+  - google_scholar_crawler
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache
