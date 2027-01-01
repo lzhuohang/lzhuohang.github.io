@@ -6,8 +6,8 @@
 # `jekyll serve`. If you change this file, please restart the server process.
 
 # Site Settings
-title                    : "Li Zhuohang"
-description              : "a first-year Ph.D. student of Tsinghua University"
+title                    : "Zhuohang Li"
+description              : "Ph.D. student in Electronic Information"
 repository               : "lzhuohang/lzhuohang.github.io"
 _scholar_stats_use_cdn : true
 
@@ -21,8 +21,8 @@ baidu_site_verification  :  # get baidu_site_verification from https://ziyuan.ba
 
 # Site Author
 author:
-  name             : "Li Zhuohang"
-  avatar           : "images/android-chrome-512x512.png"
+  name             : "Zhuohang Li"
+  avatar           : "images/zl.svg"
   bio              : "Tsinghua University, Department of Electronic Engineering"
   location         : "Beijing, China"
   employer         :

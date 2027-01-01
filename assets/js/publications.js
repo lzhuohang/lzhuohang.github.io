@@ -15,5 +15,17 @@
     button.querySelector('span').textContent = cards.filter(c => matches(c, topic)).length;
     button.addEventListener('click', () => show(topic));
   });
+  // A News link can point to a paper excluded by the active topic.
+  function revealPaper(hash) {
+    const target = cards.find(card => '#' + card.id === hash);
+    if (target && target.hidden) {
+      show('All');
+      target.scrollIntoView({block: 'start'});
+    }
+  }
+  document.querySelectorAll('a[href^="#paper-"]').forEach(link => {
+    link.addEventListener('click', () => revealPaper(link.hash));
+  });
+  window.addEventListener('hashchange', () => revealPaper(location.hash));
   filters.hidden = false;
 })();
