@@ -67,9 +67,11 @@ if __name__ == '__main__':
         for lang in ('EN','ZH'):
             target = Path('assets') / f'Zhuohang-Li-{lang}.pdf'
             temp = target.with_suffix('.new.pdf')
+            with PdfReader(target) as original:
+                page_count = len(original.pages)
             stamp(target, temp, data)
             with PdfReader(temp) as check:
-                assert len(check.pages) == 2
+                assert len(check.pages) == page_count
                 assert check.pages[0].extract_text().count(str(data['citedby'])+' citations') == 1
             temp.replace(target)
     snapshot.write_text(json.dumps(data,indent=2,sort_keys=True)+'\n')
